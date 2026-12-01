@@ -1,0 +1,36 @@
+{
+  "experiment": "visit-q4",
+  "salt": "region-west",
+  "share": 5000,
+  "min_exposures": 2,
+  "alpha": 4.0,
+  "merchants": [
+    {
+      "account": "WX-31",
+      "group": "WX",
+      "allowed": true
+    },
+    {
+      "account": "CA-55",
+      "group": "CA",
+      "allowed": true
+    },
+    {
+      "account": "WX-32",
+      "group": "WX",
+      "allowed": true
+    }
+  ],
+  "exposures": [
+    {
+      "id": "X1",
+      "account": "WX-31",
+      "variant": "control"
+    },
+    {
+      "id": "X2",
+      "account": "CA-55",
+      "variant": "control"
+    }
+  ]
+}
