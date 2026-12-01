@@ -24,6 +24,14 @@
   
 对账字段 `assignments.1.group`、`assignments.2.group`。
 
+### merger_roster
+
+两家维修商户并户后只保留一个稳定版次：以公开配置和规范化 UTF-8 并户身份（成员组织排序拼接）按分桶同算法重新取桶。并户前的回访结果不得改判——历史实发版次与并户版次冲突的账户暂缓发号（`callback-variant-conflict`），无历史回访的账户随并户调整，版次一致的账户保留；同一账户出现两个版次回访按 `conflicting-history` 隔离。并户后任一历史版次失去对照臂（`arm-loss`）或有效回访量低于门槛（`below-min-exposures`）时，整批暂缓，名单中的账户一律不发号。
+
+输入字段 `mergers`、`assignments`、`exposures`、`experiment`、`salt`、`share`、`min_exposures`。
+  
+对账字段 `merged_roster.0.variant`、`held_accounts`、`adjustable_accounts`、`suspended_accounts`、`merger_batches`。历史回访按原组织在 `group_reconciliation` 逐行落账，`no_history_lost` 为真才算并户完成。
+
 ### exposure_dedupe
 
 同曝光键重复只保留一次。键冲突或分桶与实发版次不一致进入隔离。

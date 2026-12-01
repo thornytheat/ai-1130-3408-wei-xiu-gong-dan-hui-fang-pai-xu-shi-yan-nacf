@@ -39,7 +39,7 @@ def test_regular_case_yields_the_expected_business_decision(client):
     assert response.status_code == 200
     result = response.json()
     assert result["completed"] is True
-    assert result["stage_count"] == 5
+    assert result["stage_count"] == 6
     for field, expected in {
         "decision": "settle",
         "handoff.verified_counts.control": 1,
@@ -57,6 +57,32 @@ def test_exception_example_is_a_valid_document_with_a_distinct_decision(
     reply = response.json()
     assert reply["completed"] is True
     assert reply["result"]["decision"] != baseline["decision"]
+
+
+def test_merger_scenario_collapses_to_one_variant_without_losing_history(client):
+    document = client.get("/api/scenarios/merger")
+    assert document.status_code == 200
+    response = client.post("/api/run", json=document.json()["values"])
+    assert response.status_code == 200
+    receipt = response.json()
+    roster = next(
+        stage for stage in receipt["stages"] if stage["stage"] == "merger_roster"
+    )
+    data, observations = roster["data"], roster["observations"]
+    assert len(data["merged_roster"]) == 1
+    assert data["merged_roster"][0]["variant"] == "test"
+    assert data["merger_batches"][0]["status"] == "suspended"
+    assert "arm-loss:control" in data["merger_batches"][0]["reasons"]
+    # 有冲突历史的账户暂缓，无历史账户随并户调整，且批次暂缓时不发号。
+    assert [row["account"] for row in data["held_accounts"]] == ["CA-55"]
+    assert {row["account"] for row in data["adjustable_accounts"]} == {
+        "CA-56",
+        "WX-32",
+    }
+    assert data["issuable_accounts"] == []
+    # 两边历史回访逐行对账，无丢失。
+    assert observations["historical_callbacks_reconciled"] == 2
+    assert observations["no_history_lost"] is True
 
 
 def test_an_incomplete_case_returns_machine_readable_field_error(client, case):

@@ -2,6 +2,7 @@ from pydantic import JsonValue
 
 from .merchant_identity import service as merchant_identity
 from .callback_buckets import service as callback_buckets
+from .merger_roster import service as merger_roster
 from .exposure_dedupe import service as exposure_dedupe
 from .allocation_health import service as allocation_health
 from .experiment_bill import service as experiment_bill
@@ -11,12 +12,22 @@ from .receipt import seal
 STAGES = {
     "merchant_identity": merchant_identity,
     "callback_buckets": callback_buckets,
+    "merger_roster": merger_roster,
     "exposure_dedupe": exposure_dedupe,
     "allocation_health": allocation_health,
     "experiment_bill": experiment_bill,
 }
 CASE_FIELDS = set(
-    ["alpha", "experiment", "exposures", "merchants", "min_exposures", "salt", "share"]
+    [
+        "alpha",
+        "experiment",
+        "exposures",
+        "merchants",
+        "mergers",
+        "min_exposures",
+        "salt",
+        "share",
+    ]
 )
 
 

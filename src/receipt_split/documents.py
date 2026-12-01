@@ -5,6 +5,7 @@ import os
 SCENARIOS = {
     "regular": "receipt_split.json",
     "exception": "receipt_split_exception.json",
+    "merger": "merger_roster.json",
 }
 LOCAL_CASES = Path(__file__).resolve().parents[2] / "sample_data"
 MAX_DOCUMENT_CHARS = 1_000_000

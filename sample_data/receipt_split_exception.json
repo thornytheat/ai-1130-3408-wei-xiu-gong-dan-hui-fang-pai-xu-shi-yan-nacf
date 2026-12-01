@@ -4,6 +4,7 @@
   "share": 5000,
   "min_exposures": 2,
   "alpha": 4.0,
+  "mergers": [],
   "merchants": [
     {
       "account": "WX-31",

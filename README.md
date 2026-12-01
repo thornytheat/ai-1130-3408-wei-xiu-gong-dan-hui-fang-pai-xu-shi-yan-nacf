@@ -10,6 +10,7 @@
 docker compose up -d --build --wait
 docker compose exec -T app python -m receipt_split.cli settle-experiment --summary
 docker compose exec -T app python -m receipt_split.cli settle-experiment --case exception --summary
+docker compose exec -T app python -m receipt_split.cli settle-experiment --case merger --summary
 docker compose exec -T app python -m receipt_split.cli inspect merchant_identity
 docker compose exec -T app pytest -q
 ```
@@ -17,7 +18,9 @@ docker compose exec -T app pytest -q
 - 接口文档 `http://127.0.0.1:18287/docs`
 
 
-调用 `/api/scenarios/regular` 或 `/api/scenarios/exception` 取业务单据，将其中的 `values` 原样 POST 到 `/api/run`。单独执行阶段时，可在接口文档里查看阶段契约。
+调用 `/api/scenarios/regular`、`/api/scenarios/exception` 或 `/api/scenarios/merger` 取业务单据，将其中的 `values` 原样 POST 到 `/api/run`。单独执行阶段时，可在接口文档里查看阶段契约。
+
+`merger` 场景演示并户回访名单：`merger_roster` 阶段把跨版次的两个组织收敛为一个稳定版次，冲突历史账户暂缓、无历史账户随并户调整，比例不可比的批次整体暂缓，并按原组织对账全部历史回访。
 
 CLI 的 `--input` 支持 JSON 文件与标准输入 `-`。`--stop-at` 可以在任一阶段停算。可将完整输出保存到文件，再执行 `verify <决策单路径> --input <原单据路径>` 核对。
 
